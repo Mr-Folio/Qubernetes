@@ -27,9 +27,9 @@ Sus funciones principales son:
 
 Manifiestos utilizados: [mariadb-deployment.yaml](mariadb-deployment.yaml) y [mariadb-srv.yaml](mariadb-srv.yaml).
 
-**Explicación del `targetPort`:**
-- **`targetPort: db-port`** indica el puerto (o nombre de puerto) **dentro del contenedor del Pod** al que el `Service` redirige el tráfico que entra por `port: 3306`.
-- Al usar el nombre `db-port`, coincide directamente con `ports[].name: db-port` (`containerPort: 3306`) definido en [mariadb-deployment.yaml](mariadb-deployment.yaml).
+**Explicación de `targetPort` y `selector`:**
+- **`targetPort` (`db-port`)**: indica el puerto (o nombre de puerto) **dentro del contenedor del Pod** al que el `Service` redirige el tráfico que entra por `port: 3306`. Al usar el nombre `db-port`, coincide directamente con `ports[].name: db-port` (`containerPort: 3306`) definido en [mariadb-deployment.yaml](mariadb-deployment.yaml).
+- **`selector` (`app: mariadb`)**: indica **a qué Pods debe enviar el tráfico** este `Service`. Selecciona únicamente los Pods que tengan exactamente esa misma etiqueta (`labels: app: mariadb`) en su plantilla del Deployment.
 
 ![targetPort marcado en mariadb-srv.yaml](capturas/01-mariadb-srv-targetport.png)
 
