@@ -12,10 +12,30 @@ Un **Service** en Kubernetes es un objeto de red que proporciona una **IP fija y
 
 ## Diferencia entre `ClusterIP`, `NodePort` y `LoadBalancer`
 
-- **`ClusterIP`** (por defecto): expone el servicio **solo dentro del clúster** con una IP interna. Sirve para que unos Pods se comuniquen con otros (por ejemplo, `guestbook` → `redis`).
+- **`ClusterIP`** (por defecto): expone el servicio **solo dentro del clúster** con una IP interna. Sirve para que unos Pods se comuniquen con otros (por ejemplo, `guestbook` → `redis`, o una web → `mariadb`).
 - **`NodePort`**: además de tener una `ClusterIP` interna, abre un **puerto estático (`30000–32767`) en todos los nodos** del clúster para poder acceder a la aplicación **desde fuera** usando `<IP_nodo>:<NodePort>`.
 - **`LoadBalancer`**: expone el servicio externamente mediante un balanceador de carga (en Minikube se prueba con `minikube service`).
 
 ---
 
-*(Pendiente de añadir los manifiestos `.yaml`, comandos y capturas de la práctica.)*
+## 1. Servicio `ClusterIP` para MariaDB (`mariadb-srv.yaml`)
+
+Manifiestos utilizados: [mariadb-deployment.yaml](mariadb-deployment.yaml) y [mariadb-srv.yaml](mariadb-srv.yaml).
+
+**Explicación del `targetPort`:**
+- **`targetPort: db-port`** indica el puerto (o nombre de puerto) **dentro del contenedor del Pod** al que el `Service` redirige el tráfico que entra por `port: 3306`.
+- Al usar el nombre `db-port`, coincide directamente con `ports[].name: db-port` (`containerPort: 3306`) definido en [mariadb-deployment.yaml](mariadb-deployment.yaml).
+
+![targetPort marcado en mariadb-srv.yaml](capturas/01-mariadb-srv-targetport.png)
+
+---
+
+## 2. Servicio `NodePort` para Nginx (`nginx-srv.yaml`)
+
+Manifiestos utilizados: [nginx-deployment.yaml](nginx-deployment.yaml) y [nginx-srv.yaml](nginx-srv.yaml).
+
+- `nginx-srv.yaml` crea un servicio `nginx` de tipo **`NodePort`** en el puerto `80` apuntando a `targetPort: http` (`containerPort: 80` en `deployment-nginx`).
+
+---
+
+*(Pendiente de añadir las capturas de despliegue y pruebas que se dejen en `modulo6`.)*
