@@ -8,6 +8,11 @@ Documentación, manifiestos YAML, comandos explicados y capturas de las práctic
 
 Un **Service** en Kubernetes es un objeto de red que proporciona una **IP fija y un nombre DNS estable** para acceder a un conjunto de Pods (cuyas IPs cambian si se reinician o escalan), repartiendo el tráfico entre ellos mediante **etiquetas (`selector`)**.
 
+Sus funciones principales son:
+1. **Hacer de intermediario entre los distintos Deployments** (por ejemplo, comunicando un frontend con su base de datos mediante DNS interno).
+2. **Permitir acceder desde fuera al Deployment** (exponiendo la aplicación hacia el exterior con `NodePort` o `LoadBalancer`).
+3. **Balancear la carga entre los distintos Pods** asociados al Deployment.
+
 ---
 
 ## Diferencia entre `ClusterIP`, `NodePort` y `LoadBalancer`
