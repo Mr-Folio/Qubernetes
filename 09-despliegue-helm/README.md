@@ -6,112 +6,117 @@
 - **Repository:** catálogo remoto donde se alojan los *charts* (por ejemplo, **Bitnami**).
 - **Release:** instancia concreta de un *chart* desplegada en el clúster.
 
+Documentación oficial: https://helm.sh/docs/
+
 ---
 
-## Tarea 10.2 — Instalación de WordPress con Helm
+## Práctica: Instalación de Helm 4 y Despliegue de WordPress
 
-Basado en el enunciado `Modulo10/Tarea10.2.docx`.
+Basado en el enunciado `Practica_Helm_WordPress.pdf`.
 
-### Paso 1 — Instalar la última versión de Helm
+### 1. Instalación en Windows *(referencia)*
 
-```bash
-curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+```powershell
+winget install Helm.Helm
 helm version
 ```
 
-**Explicación:** Descargamos e instalamos Helm 3 y comprobamos con `helm version` que el binario está disponible y operativo en el equipo.
+**Explicación:** En Windows puede instalarse desde PowerShell con `winget` y verificar la versión tras reabrir la terminal.
 
 ---
 
-### Paso 2 — Añadir el repositorio de Bitnami y actualizar el índice
+### 2. Instalación de Helm 4 en Linux (Ubuntu/Debian)
+
+```bash
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+chmod 700 get_helm.sh
+less get_helm.sh
+./get_helm.sh
+helm version
+```
+
+**Explicación:** Descargamos el script oficial de **Helm 4**, le asignamos permisos de ejecución (`chmod 700`), revisamos su contenido con `less` (`q` para salir), lo ejecutamos y comprobamos la versión instalada con `helm version`.
+
+---
+
+### 3. Comprobación de acceso al clúster de Kubernetes
+
+```bash
+kubectl get nodes
+helm list -A
+```
+
+**Explicación:** Validamos que tanto `kubectl` como `helm` se comunican correctamente con nuestro clúster de Minikube y consultamos las *releases* existentes en todos los *namespaces* (`-A`).
+
+---
+
+### 4. Gestión de repositorios de Charts (Bitnami)
 
 ```bash
 helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo list
 helm repo update
 ```
 
-**Explicación:** Registramos el repositorio oficial de *charts* de **Bitnami** con el alias `bitnami` y actualizamos la caché local de paquetes disponibles.
+**Explicación:** Añadimos el repositorio de **Bitnami**, comprobamos la lista de repositorios registrados y actualizamos sus índices locales. *(Para eliminarlo al finalizar la práctica: `helm repo remove bitnami`).*
 
 ---
 
-### Paso 3 — Buscar el chart de WordPress (`pantallazo1.jpg`)
+### 5. Buscar e instalar WordPress
 
 ```bash
-helm search repo bitnami/wordpress
+helm search repo wordpress
+helm show chart bitnami/wordpress
 ```
 
-**Explicación:** Buscamos el *chart* `bitnami/wordpress` en el repositorio añadido para comprobar su nombre exacto, versión del *chart* y versión de la aplicación WordPress.
-
-> *Captura pendiente:* `pantallazo1.jpg` (búsqueda del chart con `helm`).
-
----
-
-### Paso 4 — Consultar parámetros del chart (`service.type` y `wordpressBlogName`)
-
-```bash
-helm show values bitnami/wordpress | grep -E "wordpressBlogName|^\s*type:"
-```
-
-**Explicación:** Revisamos los parámetros configurables del *chart* de WordPress para personalizar:
-- `service.type=NodePort`: expone WordPress mediante un puerto `NodePort` accesible desde fuera del clúster.
-- `wordpressBlogName="Óscar Lavado"`: establece el título personalizado del blog.
-
----
-
-### Paso 5 — Instalar WordPress con Helm (`pantallazo2.jpg`)
+**Explicación:** Buscamos el *chart* de WordPress disponible en el repositorio y consultamos sus metadatos (versión del *chart*, versión de la app y descripción).
 
 ```bash
 helm install mi-wordpress bitnami/wordpress \
-  --set service.type=NodePort \
-  --set wordpressBlogName="Óscar Lavado"
-
-helm list
-helm status mi-wordpress
+  --set wordpressUsername=admin \
+  --set wordpressPassword=Practica123 \
+  --set service.type=NodePort
 ```
 
-**Explicación:** Desplegamos la *release* `mi-wordpress` a partir del *chart* `bitnami/wordpress` sobrescribiendo los valores deseados mediante `--set`. Con `helm list` y `helm status mi-wordpress` confirmamos que el despliegue está en estado `deployed` y vemos las instrucciones para obtener la contraseña de administrador y la URL de acceso.
+**Explicación:** Desplegamos la *release* `mi-wordpress` indicando el usuario (`admin`), contraseña de laboratorio (`Practica123`) y tipo de servicio `NodePort` para permitir el acceso externo al clúster.
+
+```bash
+helm list
+kubectl get all
+kubectl get pvc
+kubectl get pods -w
+```
+
+**Explicación:** Comprobamos la *release* desplegada, los `Pods`, `ReplicaSets`, `Deployments`/`StatefulSets`, `Services` y volúmenes persistentes (`PVC`), y supervisamos con `-w` hasta que ambos Pods (WordPress y MariaDB) estén `1/1 Running` (`Ctrl+C` para salir).
 
 > [!NOTE]
-> Si el repositorio clásico de Bitnami devuelve aviso por migración a **OCI / Bitnami Legacy**, también puede comprobarse o usarse el *chart* equivalente `oci://registry-1.docker.io/bitnamicharts/wordpress`.
-
-> *Captura pendiente:* `pantallazo2.jpg` (despliegue correcto con `helm`).
+> Si la práctica se entrega también como **Tarea 10.2** (`Tarea10.2.docx`), puede añadirse el parámetro `--set wordpressBlogName="Óscar Lavado"` para personalizar el título del blog.
 
 ---
 
-### Paso 6 — Comprobar los recursos creados en Kubernetes (`pantallazo3.jpg`)
+### 6. Acceder a WordPress (`/wp-admin`)
 
 ```bash
-kubectl get pods,rs,deploy,svc
+minikube ip
+kubectl get svc mi-wordpress
 ```
 
-**Explicación:** Verificamos todos los objetos creados automáticamente por el *chart* de Helm en el clúster: `Pods` (WordPress y MariaDB en estado `Running`), `ReplicaSets`, `Deployments`/`StatefulSets` y `Services` (incluyendo el `NodePort` de WordPress).
-
-> *Captura pendiente:* `pantallazo3.jpg` (Pods, ReplicaSets, Deployments y Services creados).
+**Explicación:** Obtenemos la IP de Minikube y el puerto `NodePort` HTTP asignado (puerto `80`), y accedemos desde el navegador a `http://<IP_MINIKUBE>:<NODEPORT>/wp-admin` con las credenciales de laboratorio (`admin` / `Practica123`).
 
 ---
 
-### Paso 7 — Acceder al blog de WordPress (`pantallazo4.jpg`)
+### 7. Desinstalar WordPress y limpiar el PVC
 
 ```bash
-minikube service mi-wordpress --url
+helm uninstall mi-wordpress
+kubectl get pvc
+kubectl delete pvc data-mi-wordpress-mariadb-0
 ```
 
-**Explicación:** Obtenemos la URL pública del servicio `NodePort` en Minikube y la abrimos en el navegador, verificando que carga la página principal de WordPress con **Óscar Lavado** como título del blog.
-
-> *Captura pendiente:* `pantallazo4.jpg` (acceso al blog en el navegador mostrando tu nombre como título).
+**Explicación:** Desinstalamos la *release* con `helm uninstall mi-wordpress`. Como los volúmenes persistentes (`PVC`) no se borran automáticamente para evitar pérdida accidental de datos, comprobamos con `kubectl get pvc` y, si queremos empezar desde cero, eliminamos `data-mi-wordpress-mariadb-0`.
 
 ---
 
-## Entrega de la Tarea 10.2
+## Capturas de la práctica
 
-Una vez guardadas las 4 capturas en `/home/2asird/2asir/Proyecto/CUBERNETES/helm/capturas/`:
-- `pantallazo1.jpg`
-- `pantallazo2.jpg`
-- `pantallazo3.jpg`
-- `pantallazo4.jpg`
-
-Se comprimen en el fichero:
-
-```text
-Tarea_10.2_Oscar_Lavado.zip
-```
+> **Estado:** A la espera de las capturas en `/home/2asird/2asir/Proyecto/CUBERNETES/helm/capturas/`. En cuanto se añadan, se irán documentando aquí una por una con sus comandos y explicación.
