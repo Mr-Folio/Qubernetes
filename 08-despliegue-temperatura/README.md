@@ -50,13 +50,15 @@ Publica el acceso HTTP mediante el nombre `www.temperaturas.org` (`path: /`, `pa
 
 ## Despliegue y capturas paso a paso
 
+### Paso 1 — Despliegue del Deployment Frontend (`frontend-deployment.yaml`)
+
 ```bash
-kubectl apply -f yaml/backend-deployment.yaml
-kubectl apply -f yaml/backend-srv.yaml
-kubectl apply -f yaml/frontend-deployment.yaml
-kubectl apply -f yaml/frontend-srv.yaml
-kubectl apply -f yaml/ingress.1.yaml
-kubectl get all,ingress
+kubectl apply -f frontend-deployment.yaml
+kubectl get all
 ```
 
-> **Estado:** A la espera de las capturas en `/home/2asird/2asir/Proyecto/CUBERNETES/temperatura/capturas/`. Conforme se vayan añadiendo, se irán documentando aquí con sus comandos, explicación individual y captura correspondiente.
+**Qué se hace en esta captura:** Tras aplicar el despliegue del frontend, ejecutamos `kubectl get all` y verificamos que `deployment.apps/temperaturas-frontend` (`3/3`) y su `replicaset.apps/temperaturas-frontend-6dc64b9769` (`DESIRED: 3`, `CURRENT: 3`, `READY: 3`) han levantado correctamente los **3 Pods en estado `Running`** (`24k9j`, `csxfp` y `vrwjx`).
+
+![Paso 1: Despliegue del frontend verificado con kubectl get all](./capturas/01_despliegue_frontend_get_all.png)
+
+> **Nota:** El resto de capturas se irán añadiendo aquí conforme se desplieguen los Services (`frontend-srv.yaml`, `backend-srv.yaml`), el backend (`backend-deployment.yaml`) y el Ingress (`ingress.1.yaml`).

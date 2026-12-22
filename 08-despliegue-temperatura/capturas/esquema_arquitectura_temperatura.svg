@@ -1,261 +1,219 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1320" width="1050" height="1320" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif">
   <defs>
-    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="65%" stop-color="#1e3a8a"/>
-      <stop offset="100%" stop-color="#326ce5"/>
+    <linearGradient id="noteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="100%" stop-color="#ffecb3"/>
     </linearGradient>
-    <linearGradient id="feGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#eff6ff"/>
-      <stop offset="100%" stop-color="#dbeafe"/>
-    </linearGradient>
-    <linearGradient id="beGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f0fdfa"/>
-      <stop offset="100%" stop-color="#ccfbf1"/>
-    </linearGradient>
-    <linearGradient id="svcFeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
-    </linearGradient>
-    <linearGradient id="svcBeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0f766e"/>
-      <stop offset="100%" stop-color="#0d9488"/>
-    </linearGradient>
-    <linearGradient id="ingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6d28d9"/>
-      <stop offset="100%" stop-color="#7c3aed"/>
-    </linearGradient>
-    <filter id="shadow" x="-6%" y="-6%" width="112%" height="114%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.10"/>
     </filter>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    <marker id="arrBlk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
     </marker>
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrPurp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
-    </marker>
-    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
-    </marker>
-    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-    </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
     </marker>
   </defs>
 
-  <!-- Fondo general -->
-  <rect x="0" y="0" width="1400" height="920" fill="#f8fafc"/>
+  <!-- Fondo blanco limpio estilo draw.io -->
+  <rect x="0" y="0" width="1050" height="1320" fill="#ffffff"/>
 
-  <!-- Cabecera -->
-  <rect x="28" y="20" width="1344" height="84" rx="12" fill="url(#hdrGrad)" filter="url(#shadow)"/>
-  <text x="60" y="57" font-size="27" font-weight="700" fill="#ffffff">Despliegue de una aplicación en Kubernetes: Temperatura</text>
-  <text x="60" y="85" font-size="14.5" fill="#bfdbfe">Módulo 6 · Deployments, ReplicaSets, Services (NodePort / ClusterIP) e Ingress · 2º ASIR</text>
-  <rect x="1156" y="38" width="186" height="48" rx="8" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
-  <text x="1249" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e0f2fe">CLÚSTER MINIKUBE</text>
-  <text x="1249" y="76" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">192.168.49.2</text>
+  <!-- ================================================= -->
+  <!-- CABECERA SUPERIOR ROSA / SALMÓN (como draw.io)    -->
+  <!-- ================================================= -->
+  <rect x="95" y="24" width="860" height="58" rx="4" fill="#f8d7da" stroke="#c96f78" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="525" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">INTRODUCCIÓN A KUBERNETES · Módulo 6: Despliegue de Temperatura</text>
 
-  <!-- Contenedor Clúster Kubernetes -->
-  <rect x="330" y="128" width="1042" height="674" rx="16" fill="#ffffff" stroke="#326ce5" stroke-width="2.2" stroke-dasharray="9 6" filter="url(#shadow)"/>
-  <rect x="354" y="114" width="320" height="28" rx="6" fill="#326ce5"/>
-  <text x="514" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" letter-spacing="0.6">CLÚSTER KUBERNETES (MINIKUBE)</text>
+  <!-- ================================================= -->
+  <!-- NOTA AMARILLA IZQUIERDA (Pasos 1 y 2)             -->
+  <!-- ================================================= -->
+  <rect x="24" y="138" width="236" height="128" fill="url(#noteGrad)" stroke="#d4a017" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="142" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">1.- Desplegamos deployment:</text>
+  <text x="142" y="191" text-anchor="middle" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#334155">frontend-deployment.yaml</text>
+  <text x="142" y="224" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">2.- Desplegamos el servicio:</text>
+  <text x="142" y="245" text-anchor="middle" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#334155">frontend-srv.yaml</text>
 
-  <!-- ========================================================= -->
-  <!-- COLUMNA IZQUIERDA: ACCESO EXTERNO (CLIENTE / NAVEGADOR)   -->
-  <!-- ========================================================= -->
-  <rect x="28" y="290" width="248" height="190" rx="14" fill="#ffffff" stroke="#475569" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="28" y="290" width="248" height="42" rx="12" fill="#334155"/>
-  <rect x="28" y="316" width="248" height="16" fill="#334155"/>
-  <text x="152" y="317" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Navegador / Cliente</text>
+  <!-- ================================================= -->
+  <!-- DEPLOYMENT: temperaturas-frontend (arriba centro) -->
+  <!-- ================================================= -->
+  <text x="505" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Deployment: temperaturas-frontend</text>
+  <rect x="292" y="140" width="426" height="296" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#sh)"/>
 
-  <text x="152" y="362" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Vía 1 · Ingress (HTTP)</text>
-  <rect x="46" y="370" width="212" height="30" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
-  <text x="152" y="390" text-anchor="middle" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#5b21b6">http://www.temperaturas.org</text>
+  <!-- ReplicaSet interior -->
+  <text x="560" y="170" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">ReplicaSet (6dc64b9769)</text>
+  <rect x="318" y="182" width="374" height="202" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
 
-  <text x="152" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Vía 2 · NodePort directo</text>
-  <rect x="46" y="432" width="212" height="30" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-  <text x="152" y="452" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">http://192.168.49.2:&lt;NodePort&gt;</text>
+  <!-- 3 Pods circulares (como draw.io) -->
+  <!-- Pod 1 -->
+  <circle cx="382" cy="264" r="46" fill="#eff6ff" stroke="#1e293b" stroke-width="1.7"/>
+  <text x="382" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pod 1</text>
+  <text x="382" y="272" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">10.244.0.4</text>
+  <text x="382" y="286" text-anchor="middle" font-size="9.5" fill="#64748b">vrwjx</text>
 
-  <!-- Nota descriptiva exterior -->
-  <rect x="28" y="514" width="248" height="118" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>
-  <text x="44" y="538" font-size="12" font-weight="700" fill="#92400e">Resumen de accesibilidad</text>
-  <text x="44" y="560" font-size="11.5" fill="#78350f">• Frontend: expuesto al exterior</text>
-  <text x="54" y="577" font-size="11" fill="#78350f">(Service NodePort + Ingress).</text>
-  <text x="44" y="598" font-size="11.5" fill="#78350f">• Backend: solo acceso interno</text>
-  <text x="54" y="615" font-size="11" fill="#78350f">(Service ClusterIP en puerto 5000).</text>
+  <!-- Pod 2 -->
+  <circle cx="505" cy="264" r="46" fill="#eff6ff" stroke="#1e293b" stroke-width="1.7"/>
+  <text x="505" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pod 2</text>
+  <text x="505" y="272" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">10.244.0.5</text>
+  <text x="505" y="286" text-anchor="middle" font-size="9.5" fill="#64748b">csxfp</text>
 
-  <!-- ========================================================= -->
-  <!-- ENTRADA AL CLÚSTER: INGRESS Y NODEPORT                    -->
-  <!-- ========================================================= -->
-  <!-- Ingress: temperaturas -->
-  <rect x="358" y="182" width="286" height="156" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="358" y="182" width="286" height="38" rx="10" fill="url(#ingGrad)"/>
-  <rect x="358" y="206" width="286" height="14" fill="#6d28d9"/>
-  <text x="501" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Ingress: temperaturas</text>
-  <text x="376" y="242" font-size="11.5" font-weight="700" fill="#5b21b6">Archivo: ingress.1.yaml</text>
-  <text x="376" y="264" font-size="11.5" fill="#334155">• Host: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#4c1d95">www.temperaturas.org</tspan></text>
-  <text x="376" y="285" font-size="11.5" fill="#334155">• Path: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#4c1d95">/</tspan> (pathType: Prefix)</text>
-  <text x="376" y="306" font-size="11.5" fill="#334155">• Backend: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#1d4ed8">temperaturas-frontend:3000</tspan></text>
-  <text x="376" y="325" font-size="10.5" fill="#64748b">Enrutamiento HTTP por nombre de dominio</text>
+  <!-- Pod 3 -->
+  <circle cx="628" cy="264" r="46" fill="#eff6ff" stroke="#1e293b" stroke-width="1.7"/>
+  <text x="628" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pod 3</text>
+  <text x="628" y="272" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">10.244.0.6</text>
+  <text x="628" y="286" text-anchor="middle" font-size="9.5" fill="#64748b">24k9j</text>
 
-  <!-- Nodo Minikube (NodePort) -->
-  <rect x="358" y="420" width="286" height="74" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" filter="url(#shadow)"/>
-  <text x="501" y="447" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Nodo Minikube (NodePort)</text>
-  <text x="501" y="468" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">192.168.49.2:&lt;30000-32767&gt;</text>
-  <text x="501" y="485" text-anchor="middle" font-size="10.5" fill="#64748b">Reenvía tráfico hacia el Service frontend</text>
+  <!-- Etiqueta "pods" -->
+  <text x="752" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">pods</text>
 
-  <!-- Service: temperaturas-frontend (NodePort) -->
-  <rect x="358" y="534" width="286" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="358" y="534" width="286" height="40" rx="10" fill="url(#svcFeGrad)"/>
-  <rect x="358" y="560" width="286" height="14" fill="#2563eb"/>
-  <text x="501" y="559" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Service: temperaturas-frontend</text>
-  <text x="376" y="596" font-size="11.5" font-weight="700" fill="#1e40af">Tipo: NodePort · frontend-srv.yaml</text>
-  <text x="376" y="618" font-size="11.5" fill="#1e293b">• port: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700">3000</tspan></text>
-  <text x="376" y="638" font-size="11.5" fill="#1e293b">• targetPort: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#1d4ed8">http-server</tspan> (→ 3000)</text>
-  <rect x="372" y="650" width="258" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="501" y="672" text-anchor="middle" font-size="9.4" font-family="DejaVu Sans Mono, monospace" fill="#1e3a8a">selector: app=temperaturas, tier=frontend</text>
+  <!-- Caja IP:3000 (http-server) en verde -->
+  <rect x="338" y="330" width="234" height="36" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="455" y="354" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">IP_Pod:3000 (<tspan fill="#15803d">http-server</tspan>)</text>
+  <text x="505" y="416" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#475569">image: iesgn/temperaturas_frontend</text>
 
-  <!-- Flechas Cliente -> Ingress y Cliente -> NodePort -->
-  <path d="M 276 346 C 308 346, 308 260, 356 260" fill="none" stroke="#6d28d9" stroke-width="2.6" marker-end="url(#arrowPurple)"/>
-  <text x="295" y="294" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6d28d9" transform="rotate(-90 295 294)">HTTP :80</text>
+  <!-- Bocadillo selector/matchLabels del Deployment Frontend -->
+  <rect x="758" y="88" width="262" height="86" rx="43" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="889" y="114" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">selector:</text>
+  <text x="889" y="131" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">matchLabels:</text>
+  <text x="889" y="148" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">app: temperaturas</text>
+  <text x="889" y="165" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">tier: frontend</text>
+  <path d="M 650 182 Q 706 142 758 134" fill="none" stroke="#1e293b" stroke-width="1.6"/>
 
-  <path d="M 276 446 C 312 446, 312 457, 356 457" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <!-- Bocadillo labels de los Pods Frontend -->
+  <rect x="758" y="236" width="262" height="68" rx="34" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="889" y="264" text-anchor="middle" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">app: temperaturas</text>
+  <text x="889" y="286" text-anchor="middle" font-size="13" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">tier: frontend</text>
+  <path d="M 674 266 L 758 268" fill="none" stroke="#1e293b" stroke-width="1.6"/>
 
-  <!-- Flecha NodePort -> Service frontend -->
-  <path d="M 501 494 L 501 531" fill="none" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
-  <text x="512" y="517" font-size="10.5" font-weight="700" fill="#1d4ed8">:3000</text>
+  <!-- ================================================= -->
+  <!-- CADENA IZQUIERDA (de abajo arriba, como draw.io)  -->
+  <!-- ================================================= -->
+  <!-- servicio: temperaturas-frontend (NodePort) -->
+  <text x="130" y="514" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">servicio: temperaturas-</text>
+  <text x="130" y="532" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">frontend</text>
+  <rect x="34" y="542" width="192" height="64" rx="12" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="130" y="580" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">Servicio: NodePort</text>
 
-  <!-- Flecha Ingress -> Service frontend (borde izquierdo limpio) -->
-  <path d="M 410 338 L 410 378 C 410 398, 342 398, 342 420 L 342 612 C 342 615, 348 615, 356 615" fill="none" stroke="#6d28d9" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <!-- Bocadillo selector del servicio frontend -->
+  <rect x="252" y="532" width="218" height="72" rx="36" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="361" y="555" text-anchor="middle" font-size="11.8" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">selector:</text>
+  <text x="361" y="572" text-anchor="middle" font-size="11.8" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">app: temperaturas</text>
+  <text x="361" y="589" text-anchor="middle" font-size="11.8" font-family="DejaVu Sans Mono, monospace" fill="#1d4ed8">tier: frontend</text>
+  <path d="M 226 572 L 252 570" fill="none" stroke="#1e293b" stroke-width="1.6"/>
 
-  <!-- ========================================================= -->
-  <!-- CAPA FRONTEND (ARRIBA DERECHA)                            -->
-  <!-- ========================================================= -->
-  <rect x="706" y="162" width="638" height="258" rx="14" fill="url(#feGrad)" stroke="#2563eb" stroke-width="2.2" filter="url(#shadow)"/>
-  <text x="730" y="191" font-size="15.5" font-weight="700" fill="#1e3a8a">Deployment: temperaturas-frontend</text>
-  <text x="1322" y="190" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">frontend-deployment.yaml · replicas: 3</text>
+  <!-- 3 Flechas desde servicio frontend hacia los 3 Pods (bordes limpios sin pisar texto) -->
+  <path d="M 226 544 L 274 544 L 274 316 L 348 296" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrBlk)"/>
+  <path d="M 274 316 L 478 316 L 492 308" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrBlk)"/>
+  <path d="M 478 316 L 604 316 L 616 308" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrBlk)"/>
 
-  <!-- MatchLabels pill -->
-  <rect x="730" y="202" width="380" height="24" rx="5" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="742" y="218" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#1e3a8a">matchLabels: app=temperaturas, tier=frontend</text>
+  <!-- Caja IP:3000 / targetPort: http-server (verde) -->
+  <rect x="24" y="624" width="212" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="1.7" filter="url(#sh)"/>
+  <text x="130" y="644" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">10.104.239.195:3000</text>
+  <text x="130" y="663" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">targetPort: http-server</text>
 
-  <!-- ReplicaSet Frontend -->
-  <rect x="728" y="236" width="594" height="168" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="744" y="254" font-size="11.5" font-weight="700" fill="#1d4ed8">ReplicaSet (3 réplicas activas · imagen: iesgn/temperaturas_frontend)</text>
+  <!-- Caja Master (Minikube) -->
+  <rect x="52" y="722" width="156" height="122" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="130" y="778" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Master</text>
+  <text x="130" y="799" text-anchor="middle" font-size="12" fill="#475569">(Minikube)</text>
+  <path d="M 130 722 L 130 676" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrBlk)"/>
 
-  <!-- Pod FE 1 -->
-  <rect x="748" y="274" width="170" height="112" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <circle cx="774" cy="298" r="11" fill="#2563eb"/>
-  <text x="774" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">P1</text>
-  <text x="794" y="302" font-size="12.5" font-weight="700" fill="#1e3a8a">Pod Frontend 1</text>
-  <text x="833" y="325" text-anchor="middle" font-size="10.5" fill="#334155">contenedor-temperaturas</text>
-  <rect x="762" y="335" width="142" height="22" rx="4" fill="#dbeafe"/>
-  <text x="833" y="350" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#1d4ed8">3000 (http-server)</text>
-  <text x="833" y="375" text-anchor="middle" font-size="8.6" font-family="DejaVu Sans Mono, monospace" fill="#475569">app=temperaturas, tier=frontend</text>
+  <!-- Caja IPminikube:Puerto -->
+  <rect x="30" y="894" width="200" height="46" fill="#ffffff" stroke="#1e293b" stroke-width="1.7" filter="url(#sh)"/>
+  <text x="130" y="913" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">IPminikube:Puerto</text>
+  <text x="130" y="931" text-anchor="middle" font-size="13" font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#1d4ed8">192.168.49.2:32142</text>
+  <path d="M 130 894 L 130 848" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrBlk)"/>
 
-  <!-- Pod FE 2 -->
-  <rect x="940" y="274" width="170" height="112" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <circle cx="966" cy="298" r="11" fill="#2563eb"/>
-  <text x="966" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">P2</text>
-  <text x="986" y="302" font-size="12.5" font-weight="700" fill="#1e3a8a">Pod Frontend 2</text>
-  <text x="1025" y="325" text-anchor="middle" font-size="10.5" fill="#334155">contenedor-temperaturas</text>
-  <rect x="954" y="335" width="142" height="22" rx="4" fill="#dbeafe"/>
-  <text x="1025" y="350" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#1d4ed8">3000 (http-server)</text>
-  <text x="1025" y="375" text-anchor="middle" font-size="8.6" font-family="DejaVu Sans Mono, monospace" fill="#475569">app=temperaturas, tier=frontend</text>
+  <!-- Óvalo navegador -->
+  <ellipse cx="130" cy="1020" rx="88" ry="34" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="130" y="1025" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">navegador</text>
+  <path d="M 130 986 L 130 944" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrBlk)"/>
 
-  <!-- Pod FE 3 -->
-  <rect x="1132" y="274" width="170" height="112" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-  <circle cx="1158" cy="298" r="11" fill="#2563eb"/>
-  <text x="1158" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">P3</text>
-  <text x="1178" y="302" font-size="12.5" font-weight="700" fill="#1e3a8a">Pod Frontend 3</text>
-  <text x="1217" y="325" text-anchor="middle" font-size="10.5" fill="#334155">contenedor-temperaturas</text>
-  <rect x="1146" y="335" width="142" height="22" rx="4" fill="#dbeafe"/>
-  <text x="1217" y="350" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#1d4ed8">3000 (http-server)</text>
-  <text x="1217" y="375" text-anchor="middle" font-size="8.6" font-family="DejaVu Sans Mono, monospace" fill="#475569">app=temperaturas, tier=frontend</text>
+  <!-- Bloque Ingress (complemento fiel a ingress.1.yaml) -->
+  <rect x="24" y="1096" width="212" height="96" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="130" y="1119" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Ingress: temperaturas</text>
+  <text x="130" y="1139" text-anchor="middle" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#4c1d95">ingress.1.yaml</text>
+  <text x="130" y="1158" text-anchor="middle" font-size="11.5" fill="#1e293b">www.temperaturas.org /</text>
+  <text x="130" y="1177" text-anchor="middle" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#2563eb">→ frontend:3000</text>
+  <path d="M 130 1096 L 130 1058" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrPurp)"/>
 
-  <!-- 3 Flechas balanceo Service Frontend -> 3 Pods -->
-  <path d="M 644 590 L 676 590 L 676 330 L 746 330" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
-  <path d="M 676 330 L 676 265 L 1025 265 L 1025 272" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowBlue)"/>
-  <path d="M 1025 265 L 1217 265 L 1217 272" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrowBlue)"/>
-  <rect x="646" y="458" width="58" height="44" rx="5" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="675" y="476" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Balanceo</text>
-  <text x="675" y="492" text-anchor="middle" font-size="9" fill="#1e40af">3 Pods</text>
+  <!-- ================================================= -->
+  <!-- FLECHA GRUESA CENTRAL: BUSCA TEMPERATURAS-BACKEND -->
+  <!-- ================================================= -->
+  <polygon points="502,482 534,482 534,548 552,548 518,592 484,548 502,548" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="568" y="528" font-size="15.5" font-weight="700" fill="#dc2626">Busca un servicio llamado:</text>
+  <text x="568" y="550" font-size="15.5" font-weight="700" fill="#dc2626">temperaturas-backend</text>
 
-  <!-- ========================================================= -->
-  <!-- COMUNICACIÓN INTERNA FRONTEND -> BACKEND                  -->
-  <!-- ========================================================= -->
-  <path d="M 1025 420 L 1025 466 L 860 466 L 860 510" fill="none" stroke="#0f766e" stroke-width="2.8" marker-end="url(#arrowTeal)"/>
-  <rect x="850" y="446" width="356" height="32" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
-  <text x="1028" y="466" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">DNS interno: temperaturas-backend:5000</text>
+  <!-- ================================================= -->
+  <!-- NOTA AMARILLA DERECHA (Pasos 3, 4 y 5)            -->
+  <!-- ================================================= -->
+  <rect x="782" y="454" width="244" height="168" fill="url(#noteGrad)" stroke="#d4a017" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="904" y="484" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">3.- Desplegamos el deployment:</text>
+  <text x="904" y="504" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">backend-deployment.yaml</text>
+  <text x="904" y="534" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">4.- Desplegamos el servicio:</text>
+  <text x="904" y="554" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">backend-srv.yaml</text>
+  <text x="904" y="584" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">5.- Desplegamos el ingress:</text>
+  <text x="904" y="604" text-anchor="middle" font-size="12.5" font-family="DejaVu Sans Mono, monospace" fill="#334155">ingress.1.yaml</text>
 
-  <!-- ========================================================= -->
-  <!-- CAPA BACKEND (ABAJO DERECHA)                              -->
-  <!-- ========================================================= -->
-  <!-- Service: temperaturas-backend (ClusterIP) -->
-  <rect x="706" y="514" width="290" height="172" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="706" y="514" width="290" height="40" rx="10" fill="url(#svcBeGrad)"/>
-  <rect x="706" y="540" width="290" height="14" fill="#0f766e"/>
-  <text x="851" y="539" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Service: temperaturas-backend</text>
-  <text x="724" y="576" font-size="11.5" font-weight="700" fill="#0f766e">Tipo: ClusterIP · backend-srv.yaml</text>
-  <text x="724" y="598" font-size="11.5" fill="#1e293b">• port: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700">5000</tspan> (solo interno)</text>
-  <text x="724" y="618" font-size="11.5" fill="#1e293b">• targetPort: <tspan font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#0f766e">api-server</tspan> (→ 5000)</text>
-  <rect x="720" y="632" width="262" height="36" rx="6" fill="#ccfbf1" stroke="#5eead4" stroke-width="1"/>
-  <text x="851" y="655" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#115e59">selector: app=temperaturas, tier=backend</text>
+  <!-- ================================================= -->
+  <!-- SERVICIO: temperaturas-backend (ClusterIP)        -->
+  <!-- ================================================= -->
+  <text x="518" y="638" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">temperaturas-backend</text>
+  <rect x="422" y="648" width="192" height="68" rx="12" fill="#f0fdfa" stroke="#1e293b" stroke-width="1.8" filter="url(#sh)"/>
+  <text x="518" y="687" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f766e">Servicio: ClusterIP</text>
 
-  <!-- Flecha Service Backend -> Deployment Backend -->
-  <path d="M 996 600 L 1034 600" fill="none" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+  <!-- Bocadillo selector backend -->
+  <rect x="646" y="638" width="218" height="72" rx="36" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="755" y="661" text-anchor="middle" font-size="11.8" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">selector:</text>
+  <text x="755" y="678" text-anchor="middle" font-size="11.8" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">app: temperaturas</text>
+  <text x="755" y="695" text-anchor="middle" font-size="11.8" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">tier: backend</text>
+  <path d="M 614 680 L 646 676" fill="none" stroke="#1e293b" stroke-width="1.6"/>
 
-  <!-- Deployment: temperaturas-backend -->
-  <rect x="1038" y="514" width="306" height="260" rx="14" fill="url(#beGrad)" stroke="#0d9488" stroke-width="2.2" filter="url(#shadow)"/>
-  <text x="1191" y="542" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">Deployment: temperaturas-backend</text>
-  <text x="1191" y="562" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">backend-deployment.yaml · replicas: 1</text>
+  <!-- Caja IP:5000 / targetPort: api-server (rojo) -->
+  <rect x="412" y="730" width="212" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="1.7" filter="url(#sh)"/>
+  <text x="518" y="750" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">IP_Cluster:5000</text>
+  <text x="518" y="769" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">targetPort: api-server</text>
 
-  <rect x="1058" y="572" width="266" height="24" rx="5" fill="#ccfbf1" stroke="#5eead4" stroke-width="1"/>
-  <text x="1191" y="588" text-anchor="middle" font-size="10" font-family="DejaVu Sans Mono, monospace" fill="#115e59">matchLabels: app=temperaturas, tier=backend</text>
+  <!-- Flecha gruesa en L (como draw.io) hacia Deployment backend -->
+  <path d="M 380 806 L 408 806 L 408 932 L 434 932 L 434 912 L 474 946 L 434 980 L 434 960 L 380 960 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- ================================================= -->
+  <!-- DEPLOYMENT: temperaturas-backend (abajo derecha)  -->
+  <!-- ================================================= -->
+  <text x="646" y="838" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Deployment: temperaturas-backend</text>
+  <rect x="488" y="852" width="316" height="252" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" filter="url(#sh)"/>
 
   <!-- ReplicaSet Backend -->
-  <rect x="1058" y="608" width="266" height="148" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="1191" y="628" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">ReplicaSet (1 réplica activa)</text>
+  <text x="706" y="882" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">ReplicaSet</text>
+  <rect x="514" y="894" width="264" height="172" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
 
-  <!-- Pod Backend -->
-  <rect x="1078" y="640" width="226" height="104" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
-  <circle cx="1108" cy="664" r="11" fill="#0f766e"/>
-  <text x="1108" y="668" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">B1</text>
-  <text x="1128" y="668" font-size="12.5" font-weight="700" fill="#115e59">Pod Backend API</text>
-  <text x="1191" y="689" text-anchor="middle" font-size="10.2" fill="#334155">iesgn/temperaturas_backend</text>
-  <rect x="1098" y="698" width="186" height="22" rx="4" fill="#ccfbf1"/>
-  <text x="1191" y="713" text-anchor="middle" font-size="10.5" font-family="DejaVu Sans Mono, monospace" font-weight="700" fill="#0f766e">5000 (api-server)</text>
-  <text x="1191" y="736" text-anchor="middle" font-size="9.5" font-family="DejaVu Sans Mono, monospace" fill="#475569">app=temperaturas · tier=backend</text>
+  <!-- 1 Pod circular Backend -->
+  <circle cx="606" cy="968" r="46" fill="#f0fdfa" stroke="#1e293b" stroke-width="1.7"/>
+  <text x="606" y="964" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Pod</text>
+  <text x="606" y="982" text-anchor="middle" font-size="10.5" fill="#475569">backend</text>
+  <text x="698" y="972" font-size="13.5" font-weight="700" fill="#0f172a">pods</text>
 
-  <!-- ========================================================= -->
-  <!-- BARRA INFERIOR: ORDEN DE DESPLIEGUE                       -->
-  <!-- ========================================================= -->
-  <rect x="28" y="824" width="1344" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
-  <text x="52" y="849" font-size="12" font-weight="700" fill="#334155" letter-spacing="0.5">ORDEN DE DESPLIEGUE RECOMENDADO (kubectl apply -f ...)</text>
+  <!-- Caja IP1:5000 (api-server) en rojo -->
+  <rect x="538" y="1024" width="216" height="32" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="646" y="1045" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">IP1:5000 (<tspan fill="#dc2626">api-server</tspan>)</text>
+  <text x="646" y="1089" text-anchor="middle" font-size="11" font-family="DejaVu Sans Mono, monospace" fill="#475569">image: iesgn/temperaturas_backend</text>
 
-  <rect x="52" y="858" width="234" height="28" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
-  <text x="169" y="876" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">① frontend-deployment.yaml</text>
+  <!-- Bocadillo matchLabels Backend -->
+  <rect x="820" y="794" width="212" height="82" rx="41" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="926" y="818" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">selector:</text>
+  <text x="926" y="834" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f172a">matchLabels:</text>
+  <text x="926" y="850" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">app: temperaturas</text>
+  <text x="926" y="866" text-anchor="middle" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">tier: backend</text>
+  <path d="M 754 894 Q 788 854 820 842" fill="none" stroke="#1e293b" stroke-width="1.6"/>
 
-  <line x1="286" y1="872" x2="310" y2="872" stroke="#b45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <!-- Bocadillo labels Pod Backend -->
+  <rect x="820" y="924" width="212" height="64" rx="32" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="926" y="951" text-anchor="middle" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">app: temperaturas</text>
+  <text x="926" y="971" text-anchor="middle" font-size="12" font-family="DejaVu Sans Mono, monospace" fill="#0f766e">tier: backend</text>
+  <path d="M 652 964 L 820 956" fill="none" stroke="#1e293b" stroke-width="1.6"/>
 
-  <rect x="314" y="858" width="202" height="28" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
-  <text x="415" y="876" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">② frontend-srv.yaml</text>
-
-  <line x1="516" y1="872" x2="540" y2="872" stroke="#b45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
-
-  <rect x="544" y="858" width="236" height="28" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
-  <text x="662" y="876" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">③ backend-deployment.yaml</text>
-
-  <line x1="780" y1="872" x2="804" y2="872" stroke="#b45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
-
-  <rect x="808" y="858" width="202" height="28" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
-  <text x="909" y="876" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">④ backend-srv.yaml</text>
-
-  <line x1="1010" y1="872" x2="1034" y2="872" stroke="#b45309" stroke-width="2" marker-end="url(#arrowAmber)"/>
-
-  <rect x="1038" y="858" width="184" height="28" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
-  <text x="1130" y="876" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">⑤ ingress.1.yaml</text>
-
-  <text x="1348" y="876" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">Autor: Óscar Lavado</text>
+  <!-- ================================================= -->
+  <!-- PIE DE PÁGINA                                     -->
+  <!-- ================================================= -->
+  <text x="1018" y="1248" text-anchor="end" font-size="13.5" fill="#334155">Basado en el esquema de Módulo 6 (draw.io)</text>
+  <text x="1018" y="1272" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">Autor: Óscar Lavado · 2º ASIR</text>
+  <text x="1018" y="1294" text-anchor="end" font-size="11.5" fill="#64748b">Datos reales frontend actualizados del clúster (NodePort 32142 · Pods 10.244.0.4-6)</text>
 </svg>
