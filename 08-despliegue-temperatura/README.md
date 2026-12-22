@@ -61,4 +61,31 @@ kubectl get all
 
 ![Paso 1: Despliegue del frontend verificado con kubectl get all](./capturas/01_despliegue_frontend_get_all.png)
 
-> **Nota:** El resto de capturas se irán añadiendo aquí conforme se desplieguen los Services (`frontend-srv.yaml`, `backend-srv.yaml`), el backend (`backend-deployment.yaml`) y el Ingress (`ingress.1.yaml`).
+---
+
+### Paso 2 — Despliegue del Service Frontend (`frontend-srv.yaml`) y Deployment Backend (`backend-deployment.yaml`)
+
+```bash
+kubectl apply -f frontend-srv.yaml
+kubectl apply -f backend-deployment.yaml
+kubectl get all
+```
+
+**Qué se hace en esta captura:** Comprobamos con `kubectl get all` que ya están activos `service/temperaturas-frontend` (`NodePort`, `10.104.239.195`, puerto `3000:32142/TCP`) y el despliegue `deployment.apps/temperaturas-backend` (`1/1`) con su pod `temperaturas-backend-55fb5c9c67-wlddh` en estado `Running`.
+
+> **Incidencia detectada y solucionada:** En esta captura todavía faltaba aplicar `backend-srv.yaml`, por lo que `service/temperaturas-backend` aún no existía y el frontend mostraba el mensaje *"No puedo conectar con el servidor de temperaturas..."* al intentar resolver el nombre DNS interno `temperaturas-backend:5000`.
+
+![Paso 2: Service frontend NodePort y Deployment backend activos antes de crear el Service backend](./capturas/02_despliegue_backend_y_service_frontend.png)
+
+---
+
+### Paso 3 — Despliegue del Service Backend (`backend-srv.yaml`) y comprobación en navegador
+
+```bash
+kubectl apply -f backend-srv.yaml
+kubectl get all
+```
+
+**Qué se hace en esta captura:** Una vez creado `service/temperaturas-backend` (`ClusterIP`, puerto `5000/TCP`), abrimos en el navegador `http://192.168.49.2:32142` y verificamos que la aplicación **Temperaturas** carga correctamente lista para buscar municipios de España, atendida por el pod `temperaturas-frontend-6dc64b9769-24k9j`.
+
+![Paso 3: Aplicación web Temperaturas funcionando en 192.168.49.2:32142](./capturas/03_navegador_temperaturas_funcionando.png)

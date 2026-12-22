@@ -12,3 +12,4 @@ Repositorio con la documentación, manifiestos YAML, comandos explicados y captu
 - [06.- Tarea 5.4: Guestbook y Redis](./06-tarea54-guestbook/README.md)
 - [Módulo 6.- Servicios en Kubernetes](./07-servicios/README.md)
 - [Despliegue de una aplicación: Temperatura](./08-despliegue-temperatura/README.md)
+- [Despliegue de aplicaciones con Helm](./09-despliegue-helm/README.md)
