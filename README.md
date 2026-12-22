@@ -11,3 +11,4 @@ Repositorio con la documentación, manifiestos YAML, comandos explicados y captu
 - [05.- Deployments: MediaWiki](./05-deployments-mediawiki/README.md)
 - [06.- Tarea 5.4: Guestbook y Redis](./06-tarea54-guestbook/README.md)
 - [Módulo 6.- Servicios en Kubernetes](./07-servicios/README.md)
+- [Despliegue de una aplicación: Temperatura](./08-despliegue-temperatura/README.md)

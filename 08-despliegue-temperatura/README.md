@@ -1,0 +1,58 @@
+# Despliegue de una aplicación: Temperatura
+
+Práctica de despliegue multicapa en **Kubernetes** (2º ASIR) compuesta por un **frontend** web (3 réplicas), un **backend** API (1 réplica), sus **Services** (`NodePort` y `ClusterIP`) y una regla **Ingress** para el dominio `www.temperaturas.org`.
+
+---
+
+## Arquitectura de la aplicación
+
+```mermaid
+flowchart LR
+    U["Usuario (http://www.temperaturas.org)"] --> ING["Ingress: temperaturas (path /)"]
+    ING --> FSRV["Service NodePort: temperaturas-frontend (:3000)"]
+    FSRV --> FDEP["Deployment: temperaturas-frontend (3 réplicas · iesgn/temperaturas_frontend)"]
+    FDEP --> BSRV["Service ClusterIP: temperaturas-backend (:5000)"]
+    BSRV --> BDEP["Deployment: temperaturas-backend (1 réplica · iesgn/temperaturas_backend)"]
+```
+
+---
+
+## Manifiestos YAML
+
+| Archivo | Tipo (`kind`) | Nombre | Resumen técnico |
+| :--- | :--- | :--- | :--- |
+| [backend-deployment.yaml](./yaml/backend-deployment.yaml) | `Deployment` | `temperaturas-backend` | 1 réplica con imagen `iesgn/temperaturas_backend`, puerto `5000` (`api-server`) |
+| [backend-srv.yaml](./yaml/backend-srv.yaml) | `Service` (`ClusterIP`) | `temperaturas-backend` | Expone internamente el puerto `5000` hacia `targetPort: api-server` |
+| [frontend-deployment.yaml](./yaml/frontend-deployment.yaml) | `Deployment` | `temperaturas-frontend` | 3 réplicas con imagen `iesgn/temperaturas_frontend`, puerto `3000` (`http-server`) |
+| [frontend-srv.yaml](./yaml/frontend-srv.yaml) | `Service` (`NodePort`) | `temperaturas-frontend` | Expone el frontend en el puerto `3000` (`targetPort: http-server`) |
+| [ingress.1.yaml](./yaml/ingress.1.yaml) | `Ingress` | `temperaturas` | Enruta `http://www.temperaturas.org/` hacia `temperaturas-frontend:3000` |
+
+### 1. Deployment Backend (`yaml/backend-deployment.yaml`)
+Despliega **1 réplica** del contenedor de la API (`iesgn/temperaturas_backend`) etiquetado con `app: temperaturas` y `tier: backend`. Expone el puerto `5000` nombrado como `api-server`.
+
+### 2. Service Backend (`yaml/backend-srv.yaml`)
+Crea un servicio interno **`ClusterIP`** llamado `temperaturas-backend` que selecciona los pods `app: temperaturas, tier: backend` y redirige el tráfico del puerto `5000` al puerto nombrado `api-server` del contenedor. Solo es accesible desde dentro del clúster.
+
+### 3. Deployment Frontend (`yaml/frontend-deployment.yaml`)
+Despliega **3 réplicas** de la interfaz web (`iesgn/temperaturas_frontend`) con las etiquetas `app: temperaturas` y `tier: frontend`. Expone el puerto `3000` nombrado como `http-server`.
+
+### 4. Service Frontend (`yaml/frontend-srv.yaml`)
+Crea un servicio de tipo **`NodePort`** llamado `temperaturas-frontend` que balancea las peticiones entre las 3 réplicas del frontend, redirigiendo el puerto `3000` hacia `targetPort: http-server`.
+
+### 5. Ingress (`yaml/ingress.1.yaml`)
+Publica el acceso HTTP mediante el nombre `www.temperaturas.org` (`path: /`, `pathType: Prefix`), enviando las peticiones al servicio `temperaturas-frontend` en el puerto `3000`.
+
+---
+
+## Despliegue y capturas paso a paso
+
+```bash
+kubectl apply -f yaml/backend-deployment.yaml
+kubectl apply -f yaml/backend-srv.yaml
+kubectl apply -f yaml/frontend-deployment.yaml
+kubectl apply -f yaml/frontend-srv.yaml
+kubectl apply -f yaml/ingress.1.yaml
+kubectl get all,ingress
+```
+
+> **Estado:** A la espera de las capturas en `/home/2asird/2asir/Proyecto/CUBERNETES/temperatura/capturas/`. Conforme se vayan añadiendo, se irán documentando aquí con sus comandos, explicación individual y captura correspondiente.
