@@ -83,11 +83,16 @@ helm install mi-wordpress bitnami/wordpress \
 ```bash
 helm list
 kubectl get all
-kubectl get pvc
-kubectl get pods -w
+kubectl get pvc,pv
 ```
 
-**Explicación:** Comprobamos la *release* desplegada, los `Pods`, `ReplicaSets`, `Deployments`/`StatefulSets`, `Services` y volúmenes persistentes (`PVC`), y supervisamos con `-w` hasta que ambos Pods (WordPress y MariaDB) estén `1/1 Running` (`Ctrl+C` para salir).
+**Explicación:** Comprobamos todos los recursos creados automáticamente por el *chart* de Helm en el clúster:
+- **Pods (`1/1 Running`, `0` reinicios):** `pod/mi-wordpress-65f44ffb6d-w9tpd` (frontend WordPress) y `pod/mi-wordpress-mariadb-0` (base de datos MariaDB).
+- **Services:** `service/mi-wordpress` de tipo `NodePort` (`10.109.101.79`, puertos `80:31457/TCP` y `443:31333/TCP`), `service/mi-wordpress-mariadb` (`ClusterIP`, `10.100.12.76:3306`) y `service/mi-wordpress-mariadb-headless` (`ClusterIP: None`, puerto `3306`).
+- **Controladores:** `deployment.apps/mi-wordpress` (`1/1`), `replicaset.apps/mi-wordpress-65f44ffb6d` (`1/1`) y `statefulset.apps/mi-wordpress-mariadb` (`1/1`).
+- **Almacenamiento persistente (`PVC` y `PV` en estado `Bound`):** `data-mi-wordpress-mariadb-0` (`8Gi`, `RWO`) para la base de datos y `mi-wordpress` (`10Gi`, `RWO`) para los archivos y medios de WordPress.
+
+![Recursos, PVC y PV creados por Helm](./capturas/01_helm_wordpress_kubectl_get_all_pvc_pv.png)
 
 > [!NOTE]
 > Si la práctica se entrega también como **Tarea 10.2** (`Tarea10.2.docx`), puede añadirse el parámetro `--set wordpressBlogName="Óscar Lavado"` para personalizar el título del blog.
@@ -101,7 +106,19 @@ minikube ip
 kubectl get svc mi-wordpress
 ```
 
-**Explicación:** Obtenemos la IP de Minikube y el puerto `NodePort` HTTP asignado (puerto `80`), y accedemos desde el navegador a `http://<IP_MINIKUBE>:<NODEPORT>/wp-admin` con las credenciales de laboratorio (`admin` / `Practica123`).
+**Explicación:** Obtenemos la IP de Minikube (`192.168.49.2`) y el puerto `NodePort` HTTP asignado (`31457`).
+
+#### Acceso inicial al blog (`http://192.168.49.2:31457`)
+
+**Qué se hace en esta captura:** Abrimos la URL `http://192.168.49.2:31457` en el navegador y comprobamos que el CMS WordPress desplegado con Helm responde correctamente, mostrando la página inicial por defecto (*"User's Blog!"* con la entrada *"Hello world!"*).
+
+![Acceso inicial a WordPress en 192.168.49.2:31457](./capturas/02_wordpress_acceso_nodeport.png)
+
+#### Acceso administrativo (`/wp-admin`) y publicación de entrada personalizada
+
+**Qué se hace en esta captura:** Tras iniciar sesión en `/wp-admin` como el usuario `admin`, creamos y publicamos una nueva entrada con título **"hola Manolo"**, texto **"soy oscar"** e imagen adjunta. Esto verifica en la práctica la persistencia y conectividad entre los dos componentes: los datos de la entrada se guardan en **MariaDB** (PVC `8Gi`) y la imagen subida se almacena en el volumen persistente de **WordPress** (PVC `10Gi`).
+
+![Entrada publicada en WordPress como admin](./capturas/03_wordpress_entrada_publicada_admin.png)
 
 ---
 
@@ -114,9 +131,3 @@ kubectl delete pvc data-mi-wordpress-mariadb-0
 ```
 
 **Explicación:** Desinstalamos la *release* con `helm uninstall mi-wordpress`. Como los volúmenes persistentes (`PVC`) no se borran automáticamente para evitar pérdida accidental de datos, comprobamos con `kubectl get pvc` y, si queremos empezar desde cero, eliminamos `data-mi-wordpress-mariadb-0`.
-
----
-
-## Capturas de la práctica
-
-> **Estado:** A la espera de las capturas en `/home/2asird/2asir/Proyecto/CUBERNETES/helm/capturas/`. En cuanto se añadan, se irán documentando aquí una por una con sus comandos y explicación.
