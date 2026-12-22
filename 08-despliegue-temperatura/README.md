@@ -6,6 +6,10 @@ Práctica de despliegue multicapa en **Kubernetes** (2º ASIR) compuesta por un 
 
 ## Arquitectura de la aplicación
 
+![Esquema gráfico de arquitectura: Temperatura](./capturas/esquema_arquitectura_temperatura.png)
+
+> También disponible en formato vectorial: [esquema_arquitectura_temperatura.svg](./capturas/esquema_arquitectura_temperatura.svg)
+
 ```mermaid
 flowchart LR
     U["Usuario (http://www.temperaturas.org)"] --> ING["Ingress: temperaturas (path /)"]
